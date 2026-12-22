@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Reverie 💙</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    transition: background 1.5s ease; background:#0a1a3a; color:white;
+    text-align:center; padding:20px; overflow:hidden;
+  }
+  .card { width:100%; max-width:420px; }
+  .cover-wrap { position:relative; }
+  img {
+    width:100%; height:420px; object-fit:cover; border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5); transition: opacity .6s ease;
+  }
+  .playing img { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.02); }
+  }
+  #disc {
+    position:absolute; right:14px; bottom:14px; width:52px; height:52px;
+    border-radius:50%; background:radial-gradient(circle, #fff 0 18%, #111 19% 60%, #2563eb 61% 100%);
+    border:3px solid rgba(255,255,255,.7);
+  }
+  .playing #disc { animation: spin 3s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  #message { margin:20px 0 10px; font-size:19px; min-height:70px; line-height:1.5; }
+
+  .equalizer {
+    height:34px; display:flex; align-items:flex-end; justify-content:center;
+    gap:5px; margin:10px 0;
+  }
+  .equalizer span {
+    width:6px; height:8px; background:white; border-radius:99px; opacity:.9;
+  }
+  .playing .equalizer span { animation: bounce .7s ease-in-out infinite alternate; }
+  .equalizer span:nth-child(2){ animation-delay:.1s !important; }
+  .equalizer span:nth-child(3){ animation-delay:.2s !important; }
+  .equalizer span:nth-child(4){ animation-delay:.3s !important; }
+  .equalizer span:nth-child(5){ animation-delay:.15s !important; }
+  .equalizer span:nth-child(6){ animation-delay:.25s !important; }
+  .equalizer span:nth-child(7){ animation-delay:.05s !important; }
+  @keyframes bounce {
+    from { height:8px; }
+    to { height:34px; }
+  }
+
+  .progress {
+    width:100%; height:5px; background:rgba(255,255,255,.3);
+    border-radius:99px; margin:15px 0 8px; position:relative;
+  }
+  #bar {
+    height:100%; width:0%; background:white; border-radius:99px; position:relative;
+  }
+  #bar::after {
+    content:""; position:absolute; right:-7px; top:50%; transform:translateY(-50%);
+    width:14px; height:14px; background:white; border-radius:50%;
+    box-shadow:0 0 12px rgba(255,255,255,.9);
+  }
+  .time { display:flex; justify-content:space-between; font-size:12px; opacity:.8; }
+  button {
+    margin-top:20px; padding:12px 28px; border:none; border-radius:99px;
+    background:white; color:#0a2a6a; font-weight:bold; font-size:16px; cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="cover-wrap">
+    <img id="pic" src="pic1.jpg" alt="">
+    <div id="disc"></div>
+  </div>
+
+  <div id="message">for you, click play 💙</div>
+
+  <div class="equalizer">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="time"><span id="current">0:00</span><span id="total">0:00</span></div>
+
+  <button id="btn" onclick="togglePlay()">▶ Play</button>
+  <audio id="song" src="song.mp3"></audio>
+</div>
+
+<script>
+const slides = [
+  { 
+    img: "pic1.jpg", 
+    text: "I'm so picky, I don't even reply to nonsense people. Congrats, you passed. Unfortunately for you, you're stuck with me now." 
+  },
+  { 
+    img: "pic2.jpg", 
+    text: "Red hearts for everyone, blue only for you. Don't tell them, they might get jealous. You're my favorite exception." 
+  },
+  { 
+    img: "pic3.jpg", 
+    text: "You hate inconsistency, right? Good. Because I'll be consistently annoying you every day, same time, same person, no disappearing." 
+  },
+  { 
+    img: "pic4.jpg", 
+    text: "Thanks for comforting me when I opened up. Now you're officially my favorite person to tease until 5am. thank you so much, reverie
+  },
+];
+
+const blues = ["#0a1a3a","#0d2b66","#123a8a","#1a4fb8"];
+
+let index = 0, timer = null, started = false;
+const pic = document.getElementById("pic");
+const message = document.getElementById("message");
+const song = document.getElementById("song");
+const bar = document.getElementById("bar");
+const card = document.getElementById("card");
+const btn = document.getElementById("btn");
+
+function showSlide(){
+  pic.style.opacity = 0;
+  setTimeout(()=>{
+    pic.src = slides[index].img;
+    message.textContent = slides[index].text;
+    document.body.style.background = blues[index % blues.length];
+    pic.style.opacity = 1;
+    index = (index + 1) % slides.length;
+  },300);
+}
+
+function formatTime(s){
+  if(isNaN(s)) return "0:00";
+  return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+}
+
+song.addEventListener("loadedmetadata",()=>{
+  document.getElementById("total").textContent = formatTime(song.duration);
+});
+
+song.addEventListener("timeupdate",()=>{
+  bar.style.width = (song.currentTime/song.duration*100)+"%";
+  document.getElementById("current").textContent = formatTime(song.currentTime);
+});
+
+function togglePlay(){
+  if(song.paused){
+    song.play();
+    card.classList.add("playing");
+    btn.textContent = "⏸ Pause";
+    if(!started){ showSlide(); started = true; }
+    clearInterval(timer);
+    timer = setInterval(showSlide,4000);
+  } else {
+    song.pause();
+    card.classList.remove("playing");
+    btn.textContent = "▶ Play";
+    clearInterval(timer);
+  }
+}
+</script>
+</body>
+</html>
