@@ -3,164 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Reverie 💙</title>
+<title>For Reverie</title>
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-  body {
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    transition: background 1.5s ease; background:#0a1a3a; color:white;
-    text-align:center; padding:20px; overflow:hidden;
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:18px 15px 30px;
+    font-family:'Georgia',serif;
+    background-color:#0a1a3a;
+    transition:background-color .8s ease;
+    display:flex; justify-content:center; color:white;
   }
-  .card { width:100%; max-width:420px; }
-  .cover-wrap { position:relative; }
-  img {
-    width:100%; height:420px; object-fit:cover; border-radius:20px;
-    box-shadow:0 10px 40px rgba(0,0,0,.5); transition: opacity .6s ease;
+  .container{width:100%;max-width:400px;text-align:center}
+  h1{font-style:italic;font-size:1.4rem;margin:6px 0 16px;letter-spacing:1px}
+  .player-box{
+    background:rgba(255,255,255,.16);padding:16px 15px 18px;
+    border-radius:14px;margin-bottom:26px;
   }
-  .playing img { animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse {
-    0%,100% { transform:scale(1); }
-    50% { transform:scale(1.02); }
+  .progress-line{width:100%;height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-bottom:8px;overflow:hidden}
+  .progress-fill{width:0%;height:6px;background:white;border-radius:3px;transition:.4s}
+  .time{display:flex;justify-content:space-between;font-size:.7rem;opacity:.85;margin-bottom:14px;font-family:Arial,sans-serif}
+  .btns{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+  button{
+    background:white;color:#0a2a6a;border:none;padding:11px 22px;
+    border-radius:20px;font-weight:bold;cursor:pointer;
+    position:relative;z-index:999;-webkit-tap-highlight-color:transparent;
   }
-  #disc {
-    position:absolute; right:14px; bottom:14px; width:52px; height:52px;
-    border-radius:50%; background:radial-gradient(circle, #fff 0 18%, #111 19% 60%, #2563eb 61% 100%);
-    border:3px solid rgba(255,255,255,.7);
+  button:active{transform:scale(.96)}
+  #long-text{font-size:.82rem;line-height:1.55;padding:0 8px;opacity:.95}
+  #status{font-size:.72rem;margin-top:10px;opacity:.8;font-family:Arial,sans-serif}
+  .img-container{
+    background:rgba(255,255,255,.16);padding:18px 16px 20px;
+    border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.25);
   }
-  .playing #disc { animation: spin 3s linear infinite; }
-  @keyframes spin { to { transform:rotate(360deg); } }
-
-  #message { margin:20px 0 10px; font-size:19px; min-height:70px; line-height:1.5; }
-
-  .equalizer {
-    height:34px; display:flex; align-items:flex-end; justify-content:center;
-    gap:5px; margin:10px 0;
+  #message-top{font-size:1rem;margin-bottom:20px;font-style:italic;font-weight:bold;line-height:1.5}
+  img{
+    width:82%;max-width:300px;height:260px;object-fit:cover;
+    border-radius:15px;display:block;margin:0 auto;transition:opacity .4s ease;
   }
-  .equalizer span {
-    width:6px; height:8px; background:white; border-radius:99px; opacity:.9;
-  }
-  .playing .equalizer span { animation: bounce .7s ease-in-out infinite alternate; }
-  .equalizer span:nth-child(2){ animation-delay:.1s !important; }
-  .equalizer span:nth-child(3){ animation-delay:.2s !important; }
-  .equalizer span:nth-child(4){ animation-delay:.3s !important; }
-  .equalizer span:nth-child(5){ animation-delay:.15s !important; }
-  .equalizer span:nth-child(6){ animation-delay:.25s !important; }
-  .equalizer span:nth-child(7){ animation-delay:.05s !important; }
-  @keyframes bounce {
-    from { height:8px; }
-    to { height:34px; }
-  }
-
-  .progress {
-    width:100%; height:5px; background:rgba(255,255,255,.3);
-    border-radius:99px; margin:15px 0 8px; position:relative;
-  }
-  #bar {
-    height:100%; width:0%; background:white; border-radius:99px; position:relative;
-  }
-  #bar::after {
-    content:""; position:absolute; right:-7px; top:50%; transform:translateY(-50%);
-    width:14px; height:14px; background:white; border-radius:50%;
-    box-shadow:0 0 12px rgba(255,255,255,.9);
-  }
-  .time { display:flex; justify-content:space-between; font-size:12px; opacity:.8; }
-  button {
-    margin-top:20px; padding:12px 28px; border:none; border-radius:99px;
-    background:white; color:#0a2a6a; font-weight:bold; font-size:16px; cursor:pointer;
-  }
+  #wisdom{margin-top:20px;font-size:.85rem;line-height:1.6;font-style:italic;opacity:.9;padding:0 6px}
+  .equalizer{height:26px;display:flex;align-items:flex-end;justify-content:center;gap:5px;margin:12px 0 4px;pointer-events:none}
+  .equalizer span{width:6px;height:7px;background:white;border-radius:99px}
+  .playing .equalizer span{animation:bounce .7s ease-in-out infinite alternate}
+  .equalizer span:nth-child(2){animation-delay:.1s!important}
+  .equalizer span:nth-child(3){animation-delay:.2s!important}
+  .equalizer span:nth-child(4){animation-delay:.3s!important}
+  .equalizer span:nth-child(5){animation-delay:.15s!important}
+  @keyframes bounce{from{height:7px}to{height:26px}}
 </style>
 </head>
-<body>
+<body id="bg">
+<div class="container" id="card">
 
-<div class="card" id="card">
-  <div class="cover-wrap">
-    <img id="pic" src="pic1.jpg" alt="">
-    <div id="disc"></div>
+  <h1 id="title">MY FAVORITE EXCEPTION, REVERIE 💙</h1>
+
+  <div class="player-box">
+    <div class="progress-line"><div class="progress-fill" id="bar"></div></div>
+    <div class="time"><span id="current">0:00</span><span id="total">0:00</span></div>
+
+    <div class="btns">
+      <button id="playBtn" type="button">▶ Play</button>
+      <button id="nextBtn" type="button">Next ▶</button>
+    </div>
+
+    <div class="equalizer"><span></span><span></span><span></span><span></span><span></span></div>
+
+    <div id="long-text">I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.</div>
+    <div id="status">click play 💙</div>
   </div>
 
-  <div id="message">for you, click play 💙</div>
-
-  <div class="equalizer">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <div class="img-container">
+    <div id="message-top">Congrats, you passed. Unfortunately for you, you're stuck with me now.</div>
+    <img id="img" src="pic1.jpg" alt="Photo">
+    <div id="wisdom">Not everyone deserves access to you. Choosing who you give your time to is choosing your peace.</div>
   </div>
 
-  <div class="progress"><div id="bar"></div></div>
-  <div class="time"><span id="current">0:00</span><span id="total">0:00</span></div>
-
-  <button id="btn" onclick="togglePlay()">▶ Play</button>
-  <audio id="song" src="song.mp3"></audio>
+  <!-- inayos na song beh, maraming backup filename -->
+  <audio id="song" preload="metadata" playsinline>
+    <source src="song.mp4" type="audio/mp4">
+    <source src="song.mp4" type="video/mp4">
+    <source src="song.mp3" type="audio/mpeg">
+    <source src="Song.mp4" type="audio/mp4">
+  </audio>
 </div>
 
 <script>
-const slides = [
-  { 
-    img: "pic1.jpg", 
-    text: "I'm so picky, I don't even reply to nonsense people. Congrats, you passed. Unfortunately for you, you're stuck with me now." 
-  },
-  { 
-    img: "pic2.jpg", 
-    text: "Red hearts for everyone, blue only for you. Don't tell them, they might get jealous. You're my favorite exception." 
-  },
-  { 
-    img: "pic3.jpg", 
-    text: "You hate inconsistency, right? Good. Because I'll be consistently annoying you every day, same time, same person, no disappearing." 
-  },
-  { 
-    img: "pic4.jpg", 
-    text: "Thanks for comforting me when I opened up. Now you're officially my favorite person to tease until 5am. thank you so much, reverie
-  },
+const slides=[
+  {title:"MY FAVORITE EXCEPTION, REVERIE 💙",text:"Congrats, you passed. Unfortunately for you, you're stuck with me now.",wisdom:"Not everyone deserves access to you. Choosing who you give your time to is choosing your peace.",long:"I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.",img:"pic1.jpg",bg:"#0a1a3a"},
+  {title:"BLUE ONLY FOR YOU 💙",text:"Red hearts for everyone, blue only for you. Don't tell them, they might get jealous.",wisdom:"The softest version of you is not for the crowd. It's for the one person who earned it.",long:"You're my favorite exception. Everyone gets the normal me, you get the version that stays, listens, and teases you until you laugh.",img:"pic2.jpg",bg:"#0d2b66"},
+  {title:"CONSISTENTLY ANNOYING YOU",text:"You hate inconsistency, right? Good. I'll be consistently annoying you every day, no disappearing.",wisdom:"Anyone can be sweet for a day. Consistency is how you prove you meant it.",long:"Same time, same person, same energy. I won't be loud today and gone tomorrow, that's not how I treat someone important.",img:"pic3.jpg",bg:"#123a8a"},
+  {title:"MY FAVORITE PERSON UNTIL 5AM",text:"Thanks for comforting me when I opened up. Now you're officially my favorite person to tease until 5am.",wisdom:"In a world that humiliates people for jokes, choose the person who comforts you in private.",long:"You didn't make me a punchline when I was vulnerable. You listened. That's why you're different, and that's why I stay.",img:"pic4.jpg",bg:"#1a4fb8"}
 ];
 
-const blues = ["#0a1a3a","#0d2b66","#123a8a","#1a4fb8"];
+let i=0;
+const img=document.getElementById('img');
+const song=document.getElementById('song');
+const bar=document.getElementById('bar');
+const playBtn=document.getElementById('playBtn');
+const card=document.getElementById('card');
+const status=document.getElementById('status');
 
-let index = 0, timer = null, started = false;
-const pic = document.getElementById("pic");
-const message = document.getElementById("message");
-const song = document.getElementById("song");
-const bar = document.getElementById("bar");
-const card = document.getElementById("card");
-const btn = document.getElementById("btn");
-
-function showSlide(){
-  pic.style.opacity = 0;
+function show(){
+  img.style.opacity=0;
   setTimeout(()=>{
-    pic.src = slides[index].img;
-    message.textContent = slides[index].text;
-    document.body.style.background = blues[index % blues.length];
-    pic.style.opacity = 1;
-    index = (index + 1) % slides.length;
-  },300);
+    document.getElementById('title').innerText=slides[i].title;
+    document.getElementById('message-top').innerText=slides[i].text;
+    document.getElementById('wisdom').innerText=slides[i].wisdom;
+    document.getElementById('long-text').innerText=slides[i].long;
+    img.src=slides[i].img;
+    document.getElementById('bg').style.backgroundColor=slides[i].bg;
+    img.style.opacity=1;
+  },200);
 }
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  i=(i+1)%slides.length; show();
+});
 
 function formatTime(s){
-  if(isNaN(s)) return "0:00";
+  if(isNaN(s)||!isFinite(s)) return "0:00";
   return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 }
-
 song.addEventListener("loadedmetadata",()=>{
-  document.getElementById("total").textContent = formatTime(song.duration);
+  document.getElementById("total").innerText=formatTime(song.duration);
+  status.innerText="song loaded 💙 click play";
 });
-
+song.addEventListener("error",()=>{
+  status.innerText="hindi mahanap si song.mp4 beh, check filename sa GitHub";
+},true);
 song.addEventListener("timeupdate",()=>{
-  bar.style.width = (song.currentTime/song.duration*100)+"%";
-  document.getElementById("current").textContent = formatTime(song.currentTime);
+  if(song.duration) bar.style.width=(song.currentTime/song.duration*100)+"%";
+  document.getElementById("current").innerText=formatTime(song.currentTime);
+});
+song.addEventListener("ended",()=>{
+  playBtn.innerText="▶ Play";
+  card.classList.remove("playing");
 });
 
-function togglePlay(){
+playBtn.addEventListener('click',()=>{
   if(song.paused){
-    song.play();
-    card.classList.add("playing");
-    btn.textContent = "⏸ Pause";
-    if(!started){ showSlide(); started = true; }
-    clearInterval(timer);
-    timer = setInterval(showSlide,4000);
-  } else {
+    status.innerText="loading song...";
+    song.load();
+    const p=song.play();
+    if(p){
+      p.then(()=>{
+        playBtn.innerText="⏸ Pause";
+        card.classList.add("playing");
+        status.innerText="now playing: Tahan Na 💙";
+      }).catch(()=>{
+        status.innerText="hindi ma-play beh, baka wala pang song.mp4 sa repo o mali pangalan";
+      });
+    }
+  }else{
     song.pause();
+    playBtn.innerText="▶ Play";
     card.classList.remove("playing");
-    btn.textContent = "▶ Play";
-    clearInterval(timer);
+    status.innerText="paused";
   }
-}
+});
 </script>
 </body>
 </html>
