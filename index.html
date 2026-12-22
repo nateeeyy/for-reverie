@@ -6,159 +6,91 @@
 <title>For Reverie</title>
 <style>
   *{box-sizing:border-box}
-  body{
-    margin:0; padding:18px 15px 30px;
-    font-family:'Georgia',serif;
-    background-color:#0a1a3a;
-    transition:background-color .8s ease;
-    display:flex; justify-content:center; color:white;
-  }
-  .container{width:100%;max-width:400px;text-align:center}
-  h1{font-style:italic;font-size:1.4rem;margin:6px 0 16px;letter-spacing:1px}
-  .player-box{
-    background:rgba(255,255,255,.16);padding:16px 15px 18px;
-    border-radius:14px;margin-bottom:26px;
-  }
+  body{margin:0;padding:22px 22px 34px;font-family:'Georgia',serif;background-color:#0a1a3a;transition:background-color .8s ease;display:flex;justify-content:center;color:white}
+  .container{width:100%;max-width:340px;text-align:center}
+  h1{font-style:italic;font-size:1.15rem;margin:4px auto 16px;letter-spacing:1px;line-height:1.4;max-width:260px;transition:opacity .4s}
+  .player-box{background:rgba(255,255,255,.16);padding:15px 16px 17px;border-radius:14px;margin-bottom:22px}
   .progress-line{width:100%;height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-bottom:8px;overflow:hidden}
-  .progress-fill{width:0%;height:6px;background:white;border-radius:3px;transition:.4s}
-  .time{display:flex;justify-content:space-between;font-size:.7rem;opacity:.85;margin-bottom:14px;font-family:Arial,sans-serif}
-  .btns{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
-  button{
-    background:white;color:#0a2a6a;border:none;padding:11px 22px;
-    border-radius:20px;font-weight:bold;cursor:pointer;
-    position:relative;z-index:999;-webkit-tap-highlight-color:transparent;
-  }
-  button:active{transform:scale(.96)}
-  #long-text{font-size:.82rem;line-height:1.55;padding:0 8px;opacity:.95}
-  #status{font-size:.72rem;margin-top:10px;opacity:.8;font-family:Arial,sans-serif}
-  .img-container{
-    background:rgba(255,255,255,.16);padding:18px 16px 20px;
-    border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.25);
-  }
-  #message-top{font-size:1rem;margin-bottom:20px;font-style:italic;font-weight:bold;line-height:1.5}
-  img{
-    width:82%;max-width:300px;height:260px;object-fit:cover;
-    border-radius:15px;display:block;margin:0 auto;transition:opacity .4s ease;
-  }
-  #wisdom{margin-top:20px;font-size:.85rem;line-height:1.6;font-style:italic;opacity:.9;padding:0 6px}
-  .equalizer{height:26px;display:flex;align-items:flex-end;justify-content:center;gap:5px;margin:12px 0 4px;pointer-events:none}
+  .progress-fill{width:0%;height:6px;background:white;border-radius:3px}
+  .time{display:flex;justify-content:space-between;font-size:.7rem;opacity:.85;margin-bottom:10px;font-family:Arial,sans-serif}
+  .sakto{max-width:230px;margin-left:auto;margin-right:auto}
+  #long-text{font-size:.8rem;line-height:1.6;opacity:.95;transition:opacity .4s}
+  #status{font-size:.7rem;margin-top:10px;opacity:.8;font-family:Arial,sans-serif}
+  .img-container{background:rgba(255,255,255,.16);padding:16px 16px 18px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.25)}
+  #message-top{font-size:.92rem;margin-bottom:18px;font-style:italic;font-weight:bold;line-height:1.55;transition:opacity .4s}
+  img{width:230px;max-width:100%;height:230px;object-fit:cover;border-radius:15px;display:block;margin:0 auto;transition:opacity .4s ease}
+  #wisdom{margin-top:18px;font-size:.8rem;line-height:1.65;font-style:italic;opacity:.92;transition:opacity .4s}
+  .equalizer{height:24px;display:flex;align-items:flex-end;justify-content:center;gap:5px;margin:10px 0 8px;pointer-events:none}
   .equalizer span{width:6px;height:7px;background:white;border-radius:99px}
   .playing .equalizer span{animation:bounce .7s ease-in-out infinite alternate}
   .equalizer span:nth-child(2){animation-delay:.1s!important}
   .equalizer span:nth-child(3){animation-delay:.2s!important}
   .equalizer span:nth-child(4){animation-delay:.3s!important}
   .equalizer span:nth-child(5){animation-delay:.15s!important}
-  @keyframes bounce{from{height:7px}to{height:26px}}
+  @keyframes bounce{from{height:7px}to{height:24px}}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+  .dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+  .dots span.active{background:white;transform:scale(1.3)}
 </style>
 </head>
 <body id="bg">
 <div class="container" id="card">
-
   <h1 id="title">MY FAVORITE EXCEPTION, REVERIE 💙</h1>
-
   <div class="player-box">
     <div class="progress-line"><div class="progress-fill" id="bar"></div></div>
     <div class="time"><span id="current">0:00</span><span id="total">0:00</span></div>
-
-    <div class="btns">
-      <button id="playBtn" type="button">▶ Play</button>
-      <button id="nextBtn" type="button">Next ▶</button>
-    </div>
-
     <div class="equalizer"><span></span><span></span><span></span><span></span><span></span></div>
-
-    <div id="long-text">I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.</div>
-    <div id="status">click play 💙</div>
+    <div id="long-text" class="sakto">I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.</div>
+    <div id="status">tap anywhere, tutugtog na 💙</div>
   </div>
-
   <div class="img-container">
-    <div id="message-top">Congrats, you passed. Unfortunately for you, you're stuck with me now.</div>
+    <div id="message-top" class="sakto">Congrats, you passed. Unfortunately for you, you're stuck with me now.</div>
     <img id="img" src="pic1.jpg" alt="Photo">
-    <div id="wisdom">Not everyone deserves access to you. Choosing who you give your time to is choosing your peace.</div>
+    <div id="wisdom" class="sakto">You didn't chase my attention like everyone else, Reverie. You just stayed, teased me back, and somehow became the only person I never get tired of replying to.</div>
+    <div class="dots" id="dots"><span class="active"></span><span></span><span></span><span></span></div>
   </div>
-
-  <!-- inayos na song beh, maraming backup filename -->
-  <audio id="song" preload="metadata" playsinline>
+  <audio id="song" preload="auto" playsinline autoplay loop>
     <source src="song.mp4" type="audio/mp4">
     <source src="song.mp4" type="video/mp4">
     <source src="song.mp3" type="audio/mpeg">
-    <source src="Song.mp4" type="audio/mp4">
   </audio>
 </div>
-
 <script>
 const slides=[
-  {title:"MY FAVORITE EXCEPTION, REVERIE 💙",text:"Congrats, you passed. Unfortunately for you, you're stuck with me now.",wisdom:"Not everyone deserves access to you. Choosing who you give your time to is choosing your peace.",long:"I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.",img:"pic1.jpg",bg:"#0a1a3a"},
-  {title:"BLUE ONLY FOR YOU 💙",text:"Red hearts for everyone, blue only for you. Don't tell them, they might get jealous.",wisdom:"The softest version of you is not for the crowd. It's for the one person who earned it.",long:"You're my favorite exception. Everyone gets the normal me, you get the version that stays, listens, and teases you until you laugh.",img:"pic2.jpg",bg:"#0d2b66"},
-  {title:"CONSISTENTLY ANNOYING YOU",text:"You hate inconsistency, right? Good. I'll be consistently annoying you every day, no disappearing.",wisdom:"Anyone can be sweet for a day. Consistency is how you prove you meant it.",long:"Same time, same person, same energy. I won't be loud today and gone tomorrow, that's not how I treat someone important.",img:"pic3.jpg",bg:"#123a8a"},
-  {title:"MY FAVORITE PERSON UNTIL 5AM",text:"Thanks for comforting me when I opened up. Now you're officially my favorite person to tease until 5am.",wisdom:"In a world that humiliates people for jokes, choose the person who comforts you in private.",long:"You didn't make me a punchline when I was vulnerable. You listened. That's why you're different, and that's why I stay.",img:"pic4.jpg",bg:"#1a4fb8"}
+  {title:"MY FAVORITE EXCEPTION, REVERIE 💙",text:"Congrats, you passed. Unfortunately for you, you're stuck with me now.",wisdom:"You didn't chase my attention like everyone else, Reverie. You just stayed, teased me back, and somehow became the only person I never get tired of replying to.",long:"I'm so picky with people, I don't reply to nonsense. So if I choose to talk to you every day until 5am, you're never nonsense to me.",img:"pic1.jpg",bg:"#0a1a3a"},
+  {title:"BLUE ONLY FOR YOU 💙",text:"Red hearts for everyone, blue only for you. Don't tell them, they might get jealous.",wisdom:"Everyone sees my red heart, but only you know why blue is different, Reverie. Some colors aren't for the world, they're a secret between you and me.",long:"You're my favorite exception. Everyone gets the normal me, you get the version that stays, listens, and teases you until you laugh.",img:"pic2.jpg",bg:"#0d2b66"},
+  {title:"CONSISTENTLY ANNOYING YOU",text:"You hate inconsistency, right? Good. I'll be consistently annoying you every day, no disappearing.",wisdom:"You hate inconsistency because people always change when they get comfortable. So with you, Reverie, I learned that staying the same every day is louder than any sweet words.",long:"Same time, same person, same energy. I won't be loud today and gone tomorrow, that's not how I treat someone important.",img:"pic3.jpg",bg:"#123a8a"},
+  {title:"MY FAVORITE PERSON UNTIL 5AM",text:"Thanks for comforting me when I opened up. Now you're officially my favorite person to tease until 5am.",wisdom:"When I opened up, you didn't turn my pain into a joke like others do. You comforted me quietly, Reverie. That's when I knew you're not like everyone else.",long:"You didn't make me a punchline when I was vulnerable. You listened. That's why you're different, and that's why I stay.",img:"pic4.jpg",bg:"#1a4fb8"}
 ];
-
 let i=0;
-const img=document.getElementById('img');
-const song=document.getElementById('song');
-const bar=document.getElementById('bar');
-const playBtn=document.getElementById('playBtn');
-const card=document.getElementById('card');
-const status=document.getElementById('status');
-
+const img=document.getElementById('img'),song=document.getElementById('song'),bar=document.getElementById('bar'),card=document.getElementById('card'),status=document.getElementById('status'),title=document.getElementById('title'),messageTop=document.getElementById('message-top'),wisdom=document.getElementById('wisdom'),longText=document.getElementById('long-text'),dots=document.querySelectorAll('#dots span');
 function show(){
-  img.style.opacity=0;
+  [img,title,messageTop,wisdom,longText].forEach(el=>el.style.opacity=0);
   setTimeout(()=>{
-    document.getElementById('title').innerText=slides[i].title;
-    document.getElementById('message-top').innerText=slides[i].text;
-    document.getElementById('wisdom').innerText=slides[i].wisdom;
-    document.getElementById('long-text').innerText=slides[i].long;
+    title.innerText=slides[i].title;
+    messageTop.innerText=slides[i].text;
+    wisdom.innerText=slides[i].wisdom;
+    longText.innerText=slides[i].long;
     img.src=slides[i].img;
     document.getElementById('bg').style.backgroundColor=slides[i].bg;
-    img.style.opacity=1;
-  },200);
+    dots.forEach((d,index)=>d.classList.toggle('active',index===i));
+    [img,title,messageTop,wisdom,longText].forEach(el=>el.style.opacity=1);
+  },250);
 }
-document.getElementById('nextBtn').addEventListener('click',()=>{
-  i=(i+1)%slides.length; show();
-});
-
-function formatTime(s){
-  if(isNaN(s)||!isFinite(s)) return "0:00";
-  return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+setInterval(()=>{i=(i+1)%slides.length;show();},5000);
+function startMusic(){
+  if(!song.paused) return;
+  song.muted=false; song.volume=1;
+  const p=song.play();
+  if(p){p.then(()=>{card.classList.add("playing");status.innerText="now playing: Tahan Na 💙";}).catch(()=>{status.innerText="tap anywhere, tutugtog na 💙";});}
 }
-song.addEventListener("loadedmetadata",()=>{
-  document.getElementById("total").innerText=formatTime(song.duration);
-  status.innerText="song loaded 💙 click play";
-});
-song.addEventListener("error",()=>{
-  status.innerText="hindi mahanap si song.mp4 beh, check filename sa GitHub";
-},true);
-song.addEventListener("timeupdate",()=>{
-  if(song.duration) bar.style.width=(song.currentTime/song.duration*100)+"%";
-  document.getElementById("current").innerText=formatTime(song.currentTime);
-});
-song.addEventListener("ended",()=>{
-  playBtn.innerText="▶ Play";
-  card.classList.remove("playing");
-});
-
-playBtn.addEventListener('click',()=>{
-  if(song.paused){
-    status.innerText="loading song...";
-    song.load();
-    const p=song.play();
-    if(p){
-      p.then(()=>{
-        playBtn.innerText="⏸ Pause";
-        card.classList.add("playing");
-        status.innerText="now playing: Tahan Na 💙";
-      }).catch(()=>{
-        status.innerText="hindi ma-play beh, baka wala pang song.mp4 sa repo o mali pangalan";
-      });
-    }
-  }else{
-    song.pause();
-    playBtn.innerText="▶ Play";
-    card.classList.remove("playing");
-    status.innerText="paused";
-  }
-});
+window.addEventListener('load',startMusic);
+document.addEventListener('click',startMusic);
+document.addEventListener('touchstart',startMusic,{passive:true});
+function formatTime(s){if(isNaN(s)||!isFinite(s))return"0:00";return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");}
+song.addEventListener("loadedmetadata",()=>{document.getElementById("total").innerText=formatTime(song.duration);});
+song.addEventListener("timeupdate",()=>{if(song.duration)bar.style.width=(song.currentTime/song.duration*100)+"%";document.getElementById("current").innerText=formatTime(song.currentTime);});
+song.addEventListener("playing",()=>{card.classList.add("playing");status.innerText="now playing: Tahan Na 💙";});
 </script>
 </body>
 </html>
